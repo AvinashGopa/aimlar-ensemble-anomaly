@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensemble Learning and Anomaly Detection · AIMLAR · Avyagraha</title><meta name="description" content="Ensemble learning and anomaly detection for agricultural research and decision support: theory, interactive flowcharts, in-browser notebooks and a quiz.">
+<meta name="author" content="Dr. Avinash Gopa, Avyagraha Research and Analytics LLP">
+<link rel="icon" href="assets/avyagraha_logo_blue.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="assets/site.css"></head>
+<body >
+<button id="menu" aria-label="Contents">☰</button>
+<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha"><b>Ensembles &amp; Anomalies<br><span>AIMLAR · 4 hours</span></b></a><a class="nbh" href="#top">Overview</a><a href="#plan">The 4-hour plan</a><a href="#sessions">Sessions and quiz</a><a href="#colab">All notebooks in Colab</a><a href="#how">How the pages work</a><a href="#data">About the data</a><a href="#about">About Avyagraha</a><div class="grp">Sessions</div><a href="ensemble.html">Session 1 · Ensemble learning</a><a href="anomaly.html">Session 2 · Anomaly detection</a><a href="quiz.html">📝 Quiz</a><div class="grp">More</div><a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></nav>
+<main><header class="hero" id="top"><div class="wrap">
+ <div class="hero-top"><a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="hero-logo"></a>
+ <div><div class="kicker">ICAR Winter School · Applications of Artificial Intelligence &amp; Machine Learning in Agricultural Research (AIMLAR) · Dept. of Agricultural Statistics, AM &amp; CS, College of Agriculture, UAS, GKVK, Bengaluru · December 2026</div>
+ <h1>Ensemble Learning and Anomaly Detection for Agricultural Research and Decision Support</h1></div><div class="partner-logos"><img src="assets/icar_logo.png" alt="ICAR" title="ICAR"><img src="assets/uas_logo.png" alt="UAS Bangalore" title="UAS Bangalore"></div></div>
+ <p class="lead">Four hours in two sessions: one hour of theory and one hour of practical for <b>ensemble learning</b>, then the same for
+ <b>anomaly detection</b>, closing with a quiz. Every method is explained in plain words with an interactive flowchart, and every
+ result is computed on real agricultural data. All code runs directly in your browser, or in Google Colab.</p>
+ <div class="person">Dr. Avinash Gopa<small>Founder, CEO & Research Scientist, Avyagraha Research and Analytics LLP · <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
+ <div class="cta"><a class="btn" href="ensemble.html">Session 1 · Ensemble learning</a><a class="btn" href="anomaly.html">Session 2 · Anomaly detection</a>
+ <a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
+</div></header>
+<div class="wrap">
+<section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 4-hour plan</h1></div>
+<table class="plain wide"><thead><tr><th>When</th><th>Part</th><th>Topic</th><th>Contents</th></tr></thead><tbody><tr><td style="white-space:nowrap"><b>Hour 1</b></td><td>Session 1 · Part A</td><td><a href="ensemble.html#theory">Ensemble learning: theory</a></td><td>Wisdom of crowds, bias and variance, bagging, random forest, boosting, stacking, evaluation, interpretation, decision support</td></tr><tr><td style="white-space:nowrap"><b>Hour 2</b></td><td>Session 1 · Part B</td><td><a href="ensemble.html#nbs1-1">Ensemble learning: practical</a></td><td>Dry-bean seed grading with 10+ ensemble models; maize yield and nitrogen recommendation</td></tr><tr><td style="white-space:nowrap"><b>Hour 3</b></td><td>Session 2 · Part A</td><td><a href="anomaly.html#theory">Anomaly detection: theory</a></td><td>Types of anomalies, statistical, contextual, collective, distance, density and isolation methods, evaluation, detector ensembles</td></tr><tr><td style="white-space:nowrap"><b>Hour 4</b></td><td>Session 2 · Part B</td><td><a href="anomaly.html#nbs2-1">Anomaly detection: practical</a></td><td>Weather-station quality control with injected faults; real weather extremes; seed-lot novelty detection</td></tr><tr><td style="white-space:nowrap"><b>Close</b></td><td>Quiz</td><td><a href="quiz.html">40-question quiz</a></td><td>20 questions per session, instant feedback with explanations</td></tr></tbody></table>
+<div class="box key"><div class="box-title">The thread that joins the two sessions</div>
+Ensembles answer <b>"what will happen?"</b> more reliably by combining many models; anomaly detection answers <b>"is this normal?"</b>,
+so that wrong data and unusual events are caught before they reach a decision. Both end the same way: a recommendation a scientist or
+extension officer can act on, with its uncertainty and its limits stated. The two meet at the end of Session 2, where several anomaly
+detectors are combined into an ensemble.</div></section>
+<section class="part" id="sessions"><div class="part-head"><span class="tag">Sessions</span><h1>Sessions and quiz</h1></div>
+<div class="cards"><div class="card"><div class="kicker" style="color:#C0632B">Session 1 · 2 hours</div><h3>Ensemble Learning</h3>
+<p>Why many models beat one: bagging, random forests, Extra-Trees, AdaBoost, gradient boosting, XGBoost, LightGBM, voting and stacking. Practical: automated seed grading of 13,611 dry-bean grains with a reject option for uncertain grains, and a yield model of an on-farm maize nitrogen trial that turns into an economically optimal N rate.</p><p style="flex:0"><a class="btn" href="ensemble.html">Open Session 1 →</a></p>
+<p style="flex:0;font-size:13px">1 h theory with interactive flowcharts · 1 h practical (2 notebooks) · runs in your browser</p></div><div class="card"><div class="kicker" style="color:#C0632B">Session 2 · 2 hours</div><h3>Anomaly Detection</h3>
+<p>Point, contextual and collective anomalies: z-scores, robust MAD, IQR fences, climatology anomalies, stuck-sensor runs, CUSUM, Mahalanobis distance, LOF, Isolation Forest, One-Class SVM and detector ensembles. Practical: quality control of a weather-station feed built on 35 years of GKVK weather, and novelty detection for seed-lot purity.</p><p style="flex:0"><a class="btn" href="anomaly.html">Open Session 2 →</a></p>
+<p style="flex:0;font-size:13px">1 h theory with interactive flowcharts · 1 h practical (2 notebooks) · runs in your browser</p></div><div class="card"><div class="kicker" style="color:#C0632B">Close · 15 minutes</div><h3>Quiz</h3>
+<p>40 multiple-choice questions, 20 per session: concepts from the theory and results from the practicals.
+Each answer is marked at once and explained.</p><p style="flex:0"><a class="btn" href="quiz.html">Take the quiz →</a></p>
+<p style="flex:0;font-size:13px">works offline once loaded · nothing is sent anywhere</p></div></div></section>
+<section class="part" id="colab"><div class="part-head"><span class="tag">Colab</span><h1>All notebooks in Google Colab</h1></div>
+<table class="plain wide"><thead><tr><th>Session</th><th>Notebook</th><th>Open in Colab</th></tr></thead><tbody><tr><td>Session 1</td><td>Notebook 1: Ensembles for automated seed grading (Dry Bean)</td><td><a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S1_NB1_Ensemble_Seed_Grading_STUDENT.ipynb" target="_blank" rel="noopener">participant</a> · <a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S1_NB1_Ensemble_Seed_Grading_INSTRUCTOR.ipynb" target="_blank" rel="noopener">with solutions</a></td></tr><tr><td>Session 1</td><td>Notebook 2: Yield prediction and an N recommendation (Las Rosas maize)</td><td><a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S1_NB2_Ensemble_Yield_N_Recommendation_STUDENT.ipynb" target="_blank" rel="noopener">participant</a> · <a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S1_NB2_Ensemble_Yield_N_Recommendation_INSTRUCTOR.ipynb" target="_blank" rel="noopener">with solutions</a></td></tr><tr><td>Session 2</td><td>Notebook 1: Quality control of an automatic weather-station feed</td><td><a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB1_Weather_Station_QC_STUDENT.ipynb" target="_blank" rel="noopener">participant</a> · <a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB1_Weather_Station_QC_INSTRUCTOR.ipynb" target="_blank" rel="noopener">with solutions</a></td></tr><tr><td>Session 2</td><td>Notebook 2: Novelty detection for seed-lot purity (Dry Bean)</td><td><a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB2_Seed_Lot_Novelty_STUDENT.ipynb" target="_blank" rel="noopener">participant</a> · <a href="https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB2_Seed_Lot_Novelty_INSTRUCTOR.ipynb" target="_blank" rel="noopener">with solutions</a></td></tr></tbody></table>
+<p>The participant copy has the exercises blank; the copy with solutions has them filled in and all outputs saved. The notebooks read
+their data from this course's GitHub repository, so nothing needs uploading.</p></section>
+<section class="part" id="how"><div class="part-head"><span class="tag">Guide</span><h1>How the pages work</h1></div>
+<div class="grid3">
+<div class="box key"><div class="box-title">Theory with flowcharts</div>Each method is explained in plain words with an interactive flowchart: click a box to read about it, or press Next ▶ / Play to walk through the algorithm step by step.</div>
+<div class="box stat"><div class="box-title">Run code in the browser</div>Press ▶ on any code cell: Python (pandas, scikit-learn, XGBoost, LightGBM) runs inside your browser through Pyodide. Edit the code and run it again. Nothing to install; the first start takes up to a minute.</div>
+<div class="box try"><div class="box-title">Or use Google Colab</div>Every notebook opens in Colab with one click: the participant copy with exercises, or the copy with solutions.</div>
+</div></section>
+<section class="part" id="data"><div class="part-head"><span class="tag">Data</span><h1>About the data</h1></div>
+<table class="plain wide"><thead><tr><th>Data</th><th>What it is</th><th>Used in</th></tr></thead><tbody>
+<tr><td><b>Dry Bean</b></td><td>13,611 grains of 7 registered dry-bean varieties; 16 size and shape features measured from images. Koklu &amp; Ozkan (2020), <i>Computers and Electronics in Agriculture</i> 174: 105507; UCI Machine Learning Repository, CC BY 4.0.</td><td>Session 1 (classification), Session 2 (novelty detection)</td></tr>
+<tr><td><b>Las Rosas maize N trial</b></td><td>3,443 yield-monitor points from an on-farm nitrogen trial (6 N rates, 4 landscape positions, 1999 and 2001), Córdoba, Argentina. Anselin, Bongiovanni &amp; Lowenberg-DeBoer (2004), <i>Am. J. Agric. Econ.</i> 86: 675–687; R package agridat.</td><td>Session 1 (regression, N recommendation)</td></tr>
+<tr><td><b>GKVK daily weather</b></td><td>Bengaluru, 1991–2025: rainfall, Tmax, Tmin, RH, wind, sunshine, ET<sub>0</sub>. ECMWF ERA5 reanalysis via Open-Meteo, CC BY 4.0. Reanalysis, not observatory records; the sensor faults used to test the detectors are synthetic and documented.</td><td>Session 2 (quality control, real extremes)</td></tr>
+</tbody></table></section>
+<section class="part" id="about"><div class="part-head"><span class="tag">Avyagraha</span><h1>About Avyagraha</h1></div>
+<div class="grid2"><div>
+<p><strong>Avyagraha Research and Analytics LLP</strong> builds data-driven solutions for agriculture and research: AI/ML models, statistical analysis,
+dashboards, decision-support systems and AI assistants, and runs hands-on training programmes for universities and research institutes.</p>
+<p><a class="btn" href="https://www.aviqlabs.com" target="_blank" rel="noopener">Visit www.aviqlabs.com</a></p></div>
+<div class="box key"><div class="box-title">Contact</div><strong>Dr. Avinash Gopa</strong><br>Founder, CEO & Research Scientist<br>Avyagraha Research and Analytics LLP<br>
+🌐 <a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a><br>✉ avinashstat@aviqlabs.com</div></div>
+</section>
+</div><footer><div class="wrap foot">
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha" class="foot-logo"></a>
+<div><strong>Dr. Avinash Gopa</strong> · Founder, CEO & Research Scientist · <strong>Avyagraha Research and Analytics LLP</strong><br>
+AI/ML, data analytics and decision-support tools for agriculture and research: training, consulting, dashboards and AI assistants.<br>
+<a href="https://www.aviqlabs.com" target="_blank" rel="noopener">www.aviqlabs.com</a> · avinashstat@aviqlabs.com<br>
+<span class="small">ICAR Winter School · Applications of Artificial Intelligence &amp; Machine Learning in Agricultural Research (AIMLAR) · Dept. of Agricultural Statistics, AM &amp; CS, College of Agriculture, UAS, GKVK, Bengaluru · December 2026. Data: Dry Bean dataset, Koklu &amp; Ozkan (2020), UCI Machine Learning Repository, CC BY 4.0 · Las Rosas maize nitrogen trial, Anselin et al. (2004), via the R package agridat · GKVK daily weather 1991–2025, ECMWF ERA5 reanalysis via Open-Meteo, CC BY 4.0. In-browser Python: Pyodide · charts: Plotly.</span></div>
+</div></footer></main>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const links=[...document.querySelectorAll("nav#side a[href^='#']")];
+ const targets=links.map(a=>[a,document.getElementById(a.getAttribute("href").slice(1))]).filter(p=>p[1]);
+ let ticking=false;
+ function update(){ticking=false;let cur=targets[0];for(const p of targets){if(p[1].getBoundingClientRect().top<=140)cur=p;}
+  links.forEach(l=>l.classList.remove("active"));if(cur){cur[0].classList.add("active");const r=cur[0].getBoundingClientRect();
+  if(r.top<60||r.bottom>window.innerHeight-20)cur[0].scrollIntoView({block:"nearest"});}}
+ window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});update();
+ const m=document.getElementById("menu");if(m)m.addEventListener("click",()=>document.getElementById("side").classList.toggle("open"));
+ links.forEach(a=>a.addEventListener("click",()=>document.getElementById("side").classList.remove("open")));
+ document.querySelectorAll("details.solution").forEach(d=>d.addEventListener("toggle",()=>d.querySelectorAll(".CodeMirror").forEach(c=>c.CodeMirror&&c.CodeMirror.refresh())));
+});
+</script>
+</body></html>

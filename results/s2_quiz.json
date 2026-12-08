@@ -1,0 +1,242 @@
+[
+ {
+  "q": "At GKVK a maximum temperature of 34 °C is ordinary in April but very unusual in August. What kind of anomaly is 34 °C in August?",
+  "options": [
+   "A point (global) anomaly",
+   "A collective anomaly",
+   "A contextual anomaly",
+   "Random noise"
+  ],
+  "answer": 2,
+  "explain": "The value is normal in general but unusual <b>for its context</b> (the time of year), which is the definition of a contextual anomaly.",
+  "level": "concept"
+ },
+ {
+  "q": "The modified (robust) z-score of Iglewicz and Hoaglin is M = 0.6745 (x − median) / MAD. Which cut-off do they recommend?",
+  "options": [
+   "|M| > 3.5",
+   "|M| > 1.96",
+   "|M| > 2.5",
+   "|M| > 6"
+  ],
+  "answer": 0,
+  "explain": "Iglewicz and Hoaglin (1993) suggest flagging |M| &gt; 3.5. The constant 0.6745 makes MAD comparable to the SD for normal data.",
+  "level": "concept"
+ },
+ {
+  "q": "Why is the median absolute deviation (MAD) multiplied by 1.4826 before it is used as a 'robust SD'?",
+  "options": [
+   "To convert °C to °F",
+   "So that, for normally distributed data, it estimates the standard deviation",
+   "To make it larger than the SD on purpose",
+   "Because 1.4826 is the 97.5 % normal quantile"
+  ],
+  "answer": 1,
+  "explain": "For normal data MAD ≈ 0.6745 σ, so 1.4826 × MAD (= MAD / 0.6745) estimates σ while staying robust to outliers.",
+  "level": "concept"
+ },
+ {
+  "q": "A station file contains a few −99 codes. The global z-score then fails to flag several other clear errors. What is this effect called?",
+  "options": [
+   "Swamping",
+   "Overfitting",
+   "Leakage",
+   "Masking"
+  ],
+  "answer": 3,
+  "explain": "Gross outliers inflate the mean and SD so that other outliers no longer look extreme: <b>masking</b>. Swamping is the opposite: good values wrongly flagged.",
+  "level": "concept"
+ },
+ {
+  "q": "A seed lab trains a detector only on grains of varieties it knows, and wants alarms for grains of any new variety. Which setting is this?",
+  "options": [
+   "Semi-supervised novelty detection",
+   "Supervised classification",
+   "Unsupervised clustering",
+   "Reinforcement learning"
+  ],
+  "answer": 0,
+  "explain": "Training on normal examples only and flagging anything new is novelty detection (semi-supervised).",
+  "level": "concept"
+ },
+ {
+  "q": "In an isolation forest, an anomaly typically has…",
+  "options": [
+   "a long average path length and a score near 0",
+   "a short average path length and a score s(x) near 1",
+   "a score of exactly 0.5",
+   "the largest number of neighbours"
+  ],
+  "answer": 1,
+  "explain": "Anomalies are isolated by few random cuts, so E[h(x)] is short and s(x) = 2<sup>−E[h(x)]/c(n)</sup> approaches 1.",
+  "level": "concept"
+ },
+ {
+  "q": "In the isolation-forest score s(x) = 2<sup>−E[h(x)]/c(n)</sup>, what is c(n) = 2H(n−1) − 2(n−1)/n?",
+  "options": [
+   "The number of trees",
+   "The contamination share",
+   "The average path length of an unsuccessful search in a binary search tree of n points, used to normalise h(x)",
+   "The depth of the deepest tree"
+  ],
+  "answer": 2,
+  "explain": "c(n) normalises path lengths so that scores are comparable for any subsample size; H(i) ≈ ln i + 0.5772.",
+  "level": "concept"
+ },
+ {
+  "q": "A grain has a local outlier factor (LOF) of 3. What does that mean?",
+  "options": [
+   "Its local density is about one third of the density around its neighbours",
+   "It is three standard deviations from the mean",
+   "It has three neighbours",
+   "It belongs to cluster number 3"
+  ],
+  "answer": 0,
+  "explain": "LOF = average local density of the neighbours / local density of the point. Values ≫ 1 mean the point sits in a much sparser region than its neighbours.",
+  "level": "concept"
+ },
+ {
+  "q": "Why is the Minimum Covariance Determinant (MCD) used instead of the ordinary covariance when computing Mahalanobis distances for outlier detection?",
+  "options": [
+   "It is faster to compute",
+   "It removes the need for a cut-off",
+   "It works only for one variable",
+   "The ordinary mean and covariance are pulled by the outliers themselves; MCD estimates them from the most concentrated subset"
+  ],
+  "answer": 3,
+  "explain": "MCD gives a robust centre and covariance; d² can then be compared with a χ²<sub>p</sub> quantile.",
+  "level": "concept"
+ },
+ {
+  "q": "The CUSUM of annual mean temperatures looks like a 'V'. What does that usually indicate?",
+  "options": [
+   "A single typing error",
+   "A shift in level, with the change near the bottom of the V",
+   "Perfectly random data",
+   "A stuck sensor"
+  ],
+  "answer": 1,
+  "explain": "Deviations below the mean pull the cumulative sum down, deviations above push it up: a level shift turns the CUSUM into a V (or Λ).",
+  "level": "concept"
+ },
+ {
+  "q": "Only 2 % of the records are faulty. Why is accuracy a poor way to compare detectors?",
+  "options": [
+   "Accuracy cannot be computed for rare classes",
+   "Accuracy always favours the isolation forest",
+   "A detector that flags nothing is already 98 % accurate; precision, recall and PR-AUC show what matters",
+   "Accuracy ignores true negatives"
+  ],
+  "answer": 2,
+  "explain": "With rare anomalies the trivial 'all normal' rule is highly accurate and useless. PR-AUC's baseline equals the anomaly share, so it separates good from useless detectors.",
+  "level": "concept"
+ },
+ {
+  "q": "A humidity sensor repeats exactly the same value for eight days; each value is normal for the season. Which test catches it?",
+  "options": [
+   "A run-length (stuck-sensor) test for collective anomalies",
+   "A global z-score",
+   "A seasonal z-score",
+   "Tukey's IQR fences"
+  ],
+  "answer": 0,
+  "explain": "Each value is ordinary; only the run is unusual, so a collective test (run length compared with trusted data) is needed.",
+  "level": "concept"
+ },
+ {
+  "q": "Before averaging the scores of an isolation forest, LOF and a one-class SVM in an ensemble, you should…",
+  "options": [
+   "average the raw scores directly",
+   "keep only the highest raw score",
+   "put them on a common scale (ranks or robust z-scores)",
+   "multiply them"
+  ],
+  "answer": 2,
+  "explain": "The detectors' scores have different units and ranges; normalise them (ranks, robust z) before combining.",
+  "level": "concept"
+ },
+ {
+  "q": "A detector flags a day with 126 mm of rain, full cloud and 97 % RH. The other variables agree that it was a real storm. What should the QC officer do?",
+  "options": [
+   "Delete it: it is an outlier",
+   "Replace it with the monthly mean",
+   "Keep the value with its flag and note that it was reviewed and confirmed as a real extreme",
+   "Delete the whole year"
+  ],
+  "answer": 2,
+  "explain": "<b>Flag ≠ delete.</b> Real extremes are exactly the records that pest models, insurance schemes and advisories need.",
+  "level": "concept"
+ },
+ {
+  "q": "In Notebook 1 the physical range and consistency rules flagged 59 values. What did the answer key show?",
+  "options": [
+   "All 59 were real faults, but the rules missed every spike, RH dip and stuck sensor",
+   "About half were false alarms",
+   "They found every injected fault",
+   "They found only the stuck sensors"
+  ],
+  "answer": 0,
+  "explain": "Rule precision was 100 %, but 108 of the 167 faulty values passed every rule: they need statistics and context.",
+  "level": "practical"
+ },
+ {
+  "q": "The global z-score (|z| > 3) found 0 of the 30 injected Tmax spikes. Why?",
+  "options": [
+   "The spikes were too large",
+   "The −99 codes and °F values inflated the SD of Tmax to 5.9 °C (it is 3.0 °C after the rules), and the spikes lie inside the whole-year range",
+   "The z-score only works for rainfall",
+   "The threshold of 3 is too low"
+  ],
+  "answer": 1,
+  "explain": "Masking by gross errors plus a whole-year threshold: a seasonal spike stays inside the annual range.",
+  "level": "practical"
+ },
+ {
+  "q": "Judging Tmax against its own season (climatology z) changed the PR-AUC for Tmax faults from 0.46 (global z) to…",
+  "options": [
+   "0.41",
+   "0.46",
+   "1.00",
+   "0.78"
+  ],
+  "answer": 3,
+  "explain": "The contextual z-score found 18 of 30 spikes; its remaining false alarms were genuinely unusual days, to be reviewed, not deleted.",
+  "level": "practical"
+ },
+ {
+  "q": "Which single detector ranked the single-day faults of Notebook 1 best (highest PR-AUC), and which worst?",
+  "options": [
+   "Best: Isolation forest; worst: LOF (k=35)",
+   "Best: LOF (k=35) (0.88); worst: Isolation forest (0.31)",
+   "All detectors were equal",
+   "Best: the one-class SVM; worst: LOF"
+  ],
+  "answer": 1,
+  "explain": "The four-detector ensemble (average robust z) reached 0.83: close to the best without knowing in advance which detector suits the station.",
+  "level": "practical"
+ },
+ {
+  "q": "The CUSUM of GKVK annual mean Tmax (ERA5) turned at 2015. What was found?",
+  "options": [
+   "Annual mean Tmax rose from 28.12 to 28.96 °C (Pettitt p = 0.002): a real shift, not an error to delete",
+   "A stuck sensor in 2015",
+   "No change at all",
+   "A drop of 0.85 °C caused by the injected faults"
+  ],
+  "answer": 0,
+  "explain": "The shift is in the original ERA5 record (no injected faults). In a station record it would prompt a check of the station history and homogenisation.",
+  "level": "practical"
+ },
+ {
+  "q": "In Notebook 2, LOF (k=35, novelty) was trained only on six known bean varieties. At a 1 % false-alarm rate it caught what share of the unseen BARBUNYA grains?",
+  "options": [
+   "11 %",
+   "100 %",
+   "60 %",
+   "1 %"
+  ],
+  "answer": 2,
+  "explain": "60 % at 1 % false alarms (79 % at 5 %). The detector should prioritise grains for an analyst's check, not reject lots on its own.",
+  "level": "practical"
+ }
+]

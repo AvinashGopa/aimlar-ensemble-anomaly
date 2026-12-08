@@ -1,0 +1,242 @@
+[
+ {
+  "q": "Two conditions must hold for a majority vote of many models to beat a single model. Which pair?",
+  "options": [
+   "Each model is perfect on the training data, and the data are large",
+   "Each model is better than guessing, and the models make different mistakes",
+   "The models are all of the same type, and each has many parameters",
+   "The models are trained on the same data, and their errors are correlated"
+  ],
+  "answer": 1,
+  "explain": "The Condorcet jury theorem needs p &gt; ½ for every voter and independent (or at least not fully correlated) errors.",
+  "level": "concept"
+ },
+ {
+  "q": "In a bootstrap sample of n rows drawn with replacement from n rows (large n), about what share of the rows is <b>never</b> drawn?",
+  "options": [
+   "About 10 %",
+   "About 25 %",
+   "About 36.8 %",
+   "About 50 %"
+  ],
+  "answer": 2,
+  "explain": "(1 − 1/n)<sup>n</sup> → e<sup>−1</sup> ≈ 0.368. These out-of-bag rows give the free OOB estimate.",
+  "level": "concept"
+ },
+ {
+  "q": "B models each have variance σ² and pairwise correlation ρ. What is the variance of their average?",
+  "options": [
+   "ρσ² + (1 − ρ)σ²/B",
+   "(1 − ρ)σ² + ρσ²/B",
+   "ρσ²/B",
+   "σ²/B"
+  ],
+  "answer": 0,
+  "explain": "Only the second term shrinks with B; the shared part ρσ² remains, which is why random forests decorrelate their trees.",
+  "level": "concept"
+ },
+ {
+  "q": "Which ensemble mainly reduces <b>variance</b> and cannot overfit by adding more members?",
+  "options": [
+   "Random forest",
+   "Stacking with a deep meta-learner",
+   "AdaBoost",
+   "Gradient boosting"
+  ],
+  "answer": 0,
+  "explain": "Adding trees to a forest only averages more; accuracy levels off. Boosting keeps fitting the training data and can overfit.",
+  "level": "concept"
+ },
+ {
+  "q": "What does a random forest add to plain bagging of trees?",
+  "options": [
+   "It fits each tree to the residuals of the previous trees",
+   "It prunes every tree to depth 3",
+   "At each split it considers only a random subset of the predictors (mtry)",
+   "It re-weights the misclassified rows after each tree"
+  ],
+  "answer": 2,
+  "explain": "Random feature subsets make the trees less alike (smaller ρ), so averaging removes more variance.",
+  "level": "concept"
+ },
+ {
+  "q": "In binary AdaBoost a learner with weighted error ε receives the weight α = ½ ln((1 − ε)/ε). What is α when ε = 0.5?",
+  "options": [
+   "0",
+   "0.5",
+   "1",
+   "It is infinite"
+  ],
+  "answer": 0,
+  "explain": "A learner no better than chance gets no say: ln(1) = 0. Small ε gives a large α.",
+  "level": "concept"
+ },
+ {
+  "q": "In gradient boosting with squared-error loss, each new tree is fitted to…",
+  "options": [
+   "the residuals y − F(x) of the current model",
+   "a bootstrap sample of the rows",
+   "the predictions of a meta-learner",
+   "the original target y"
+  ],
+  "answer": 0,
+  "explain": "For squared error the negative gradient is the residual; for other losses the tree fits the negative gradient.",
+  "level": "concept"
+ },
+ {
+  "q": "Why is a small learning rate η (e.g. 0.05) used in gradient boosting?",
+  "options": [
+   "Smaller, cautious steps usually generalise better, at the cost of more trees",
+   "It turns boosting into bagging",
+   "It makes each tree deeper",
+   "It removes the need for validation"
+  ],
+  "answer": 0,
+  "explain": "Shrinkage trades training time for stability; choose the number of rounds with early stopping.",
+  "level": "concept"
+ },
+ {
+  "q": "Which statement about LightGBM and CatBoost is correct?",
+  "options": [
+   "LightGBM needs scaled features; CatBoost cannot handle categories",
+   "LightGBM grows trees leaf-wise on histogram bins; CatBoost uses ordered boosting for categorical features",
+   "LightGBM uses bootstrap samples and voting; CatBoost uses AdaBoost weights",
+   "Both are random-forest libraries"
+  ],
+  "answer": 1,
+  "explain": "LightGBM: histograms and leaf-wise growth (fast). CatBoost: ordered boosting and ordered target statistics (no target leakage).",
+  "level": "concept"
+ },
+ {
+  "q": "In stacking, the meta-learner must be trained on…",
+  "options": [
+   "the members' predictions for the rows they were trained on",
+   "out-of-fold predictions of the members",
+   "the test set",
+   "the raw features only"
+  ],
+  "answer": 1,
+  "explain": "In-sample predictions reward over-fitted members. Out-of-fold (or hold-out, in blending) predictions are honest.",
+  "level": "concept"
+ },
+ {
+  "q": "For seven seed varieties with very unequal class sizes, which metric gives every variety equal weight?",
+  "options": [
+   "Macro-F1",
+   "Training accuracy",
+   "R²",
+   "Overall accuracy"
+  ],
+  "answer": 0,
+  "explain": "Macro-F1 (and balanced accuracy) average over classes, so a failing small class cannot hide behind a large one.",
+  "level": "concept"
+ },
+ {
+  "q": "Yield-monitor points from one field are split into folds at random for cross-validation. What is the main risk?",
+  "options": [
+   "The model cannot be trained",
+   "There is no risk if the data set is large",
+   "The scores are pessimistic",
+   "Neighbouring, near-identical points end up in training and test, so the scores are optimistic"
+  ],
+  "answer": 3,
+  "explain": "Spatially autocorrelated rows need grouped or blocked CV (leave whole blocks, fields or years out).",
+  "level": "concept"
+ },
+ {
+  "q": "Why can impurity (MDI) importance mislead?",
+  "options": [
+   "It is always identical to permutation importance",
+   "It is computed on the test set",
+   "It favours features with many distinct values and spreads credit among correlated features",
+   "It only works for linear models"
+  ],
+  "answer": 2,
+  "explain": "Strobl et al. (2007). Permutation importance on held-out data is a useful check, but correlated features hide each other there.",
+  "level": "concept"
+ },
+ {
+  "q": "What is a <b>reject option</b> in decision support?",
+  "options": [
+   "Deleting rows the model gets wrong from the training data",
+   "Refusing to deploy any model",
+   "Acting automatically only when the ensemble agrees strongly (e.g. vote share ≥ τ) and referring the rest to an expert",
+   "Removing the least important features"
+  ],
+  "answer": 2,
+  "explain": "Chow (1970). The threshold τ is set from the costs of a check and of an error: a decision for the user.",
+  "level": "concept"
+ },
+ {
+  "q": "Notebook 1: one fully grown tree was 100.0 % right on its training grains. How accurate was it on the test grains?",
+  "options": [
+   "100.0 %",
+   "81.5 %",
+   "92.5 %",
+   "88.0 %"
+  ],
+  "answer": 3,
+  "explain": "It scored 88.0 %: it had memorised noise (high variance). The best ensemble reached 92.5 %.",
+  "level": "practical"
+ },
+ {
+  "q": "Notebook 1: 30 bootstrap trees scored between 87.1 and 88.8 % each. Their majority vote scored…",
+  "options": [
+   "91.4 %, better than every single tree",
+   "exactly 100 %",
+   "88.0 %, the average of the trees",
+   "87.1 %, like the worst tree"
+  ],
+  "answer": 0,
+  "explain": "The vote reached 91.4 %: averaging cancelled the trees' individual mistakes. That is bagging.",
+  "level": "practical"
+ },
+ {
+  "q": "Notebook 1: which two varieties were most often confused with each other?",
+  "options": [
+   "SEKER and BOMBAY",
+   "DERMASON and SIRA",
+   "BOMBAY and CALI",
+   "BARBUNYA and HOROZ"
+  ],
+  "answer": 1,
+  "explain": "363 test grains: similar-sized, similar-shaped varieties. BOMBAY, the largest bean, was almost never wrong.",
+  "level": "practical"
+ },
+ {
+  "q": "Notebook 1: grading only grains on which at least 81 % of the forest's trees agreed gave 98.0 % accuracy. What share of grains was graded automatically?",
+  "options": [
+   "80.2 %",
+   "100 %",
+   "19.8 %",
+   "36.4 %"
+  ],
+  "answer": 0,
+  "explain": "80.2 % automatically, 19.8 % to the seed analyst: fewer errors in exchange for manual work.",
+  "level": "practical"
+ },
+ {
+  "q": "Notebook 2: a random forest that could also use the GPS coordinates had R² = 0.95 under random 5-fold CV. Under blocked CV (whole strip blocks held out) its R² was…",
+  "options": [
+   "0.99, higher",
+   "0.95, unchanged",
+   "below zero",
+   "0.89, lower: random CV was optimistic"
+  ],
+  "answer": 3,
+  "explain": "0.89: with random folds the model copied the yield of near neighbours. Validate by leaving whole groups out.",
+  "level": "practical"
+ },
+ {
+  "q": "Notebook 2: at an assumed price ratio of 6.0 kg grain per kg N, which landscape position had the highest economically optimal N rate?",
+  "options": [
+   "The east slope",
+   "All positions had the same EONR",
+   "The hilltop (about 65 kg N/ha)",
+   "The low area"
+  ],
+  "answer": 2,
+  "explain": "The hilltop yields least but responds most to N (the first kg of N returns about 15.4 kg of grain), so extra N pays there.",
+  "level": "practical"
+ }
+]
