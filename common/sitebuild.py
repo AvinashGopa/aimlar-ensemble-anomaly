@@ -169,8 +169,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 '''
 
 
-PARTNER_LOGOS = ('<div class="partner-logos"><img src="assets/icar_logo.png" alt="ICAR" title="ICAR">'
-                 '<img src="assets/uas_logo.png" alt="UAS Bangalore" title="UAS Bangalore"></div>')
+PARTNER_LOGOS = ""          # Avyagraha branding only (no partner logos)
 
 
 def brand_footer():
