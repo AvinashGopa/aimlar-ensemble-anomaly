@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "common"))
 import shared as S  # noqa: E402
-from sitebuild import COLAB, DOCS, PARTNER_LOGOS, page_shell  # noqa: E402
+from sitebuild import COLAB, DOCS, PARTNER_LOGOS, ga_figure, page_shell  # noqa: E402
 
 SESSIONS = [
     ("s1", "1", "ensemble.html", "Ensemble Learning",
@@ -56,7 +56,7 @@ Each answer is marked at once and explained.</p><p style="flex:0"><a class="btn"
                    for h, p, t, link, d in HOURS)
     side = (f'<nav id="side"><a class="brand" href="index.html"><img src="assets/avyagraha_logo_white.png" alt="Avyagraha">'
             f'<b>Ensembles &amp; Anomalies<br><span>AIMLAR · 4 hours</span></b></a>'
-            '<a class="nbh" href="#top">Overview</a><a href="#plan">The 4-hour plan</a><a href="#sessions">Sessions and quiz</a>'
+            '<a class="nbh" href="#top">Overview</a><a href="#plan">The 4-hour plan</a><a href="#sessions">Sessions and quiz</a><a href="#ga">Graphical abstracts</a>'
             '<a href="#colab">All notebooks in Colab</a><a href="#how">How the pages work</a><a href="#data">About the data</a>'
             '<a href="#about">About Avyagraha</a><div class="grp">Sessions</div>'
             '<a href="ensemble.html">Session 1 · Ensemble learning</a><a href="anomaly.html">Session 2 · Anomaly detection</a>'
@@ -71,7 +71,7 @@ Each answer is marked at once and explained.</p><p style="flex:0"><a class="btn"
  result is computed on real agricultural data. All code runs directly in your browser, or in Google Colab.</p>
  <div class="person">{S.AUTHOR}<small>{S.ROLE}, {S.FIRM} · <a href="{S.SITE}" target="_blank" rel="noopener">www.aviqlabs.com</a></small></div>
  <div class="cta"><a class="btn" href="ensemble.html">Session 1 · Ensemble learning</a><a class="btn" href="anomaly.html">Session 2 · Anomaly detection</a>
- <a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
+ <a class="btn ghost" href="#ga">Graphical abstracts</a><a class="btn ghost" href="quiz.html">📝 Quiz</a></div>
 </div></header>
 <div class="wrap">
 <section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>The 4-hour plan</h1></div>
@@ -83,6 +83,12 @@ extension officer can act on, with its uncertainty and its limits stated. The tw
 detectors are combined into an ensemble.</div></section>
 <section class="part" id="sessions"><div class="part-head"><span class="tag">Sessions</span><h1>Sessions and quiz</h1></div>
 <div class="cards">{"".join(cards)}</div></section>
+<section class="part" id="ga"><div class="part-head"><span class="tag">Graphics</span><h1>Graphical abstracts</h1></div>
+<p>The whole course on one page, and one graphical abstract per session. Every number in them is computed in the practicals. Click an image to open
+the full-size PNG (4800 × 2700, 16:9, ready for slides or print).</p>
+{ga_figure("Ensemble_Anomaly_Roadmap.png", "Course roadmap: which ensemble or anomaly detector to use, how to validate it, how to turn it into a decision, and the pitfalls, with the results of the practicals.")}
+<div class="ga-grid">{ga_figure("GA_Session1_Ensemble_Learning.png", "Session 1 · Ensemble learning: dry-bean seed grading with a reject option, and a maize N recommendation.", "ga-s")}
+{ga_figure("GA_Session2_Anomaly_Detection.png", "Session 2 · Anomaly detection: weather-station quality control with injected faults, and seed-lot novelty detection.", "ga-s")}</div></section>
 <section class="part" id="colab"><div class="part-head"><span class="tag">Colab</span><h1>All notebooks in Google Colab</h1></div>
 <table class="plain wide"><thead><tr><th>Session</th><th>Notebook</th><th>Open in Colab</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <p>The participant copy has the exercises blank; the copy with solutions has them filled in and all outputs saved. The notebooks read

@@ -26,6 +26,10 @@ Every method has an interactive flowchart, and each session ends with interactiv
 | S2 · NB1 · Quality control of a weather-station feed (GKVK) | [participant](https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB1_Weather_Station_QC_STUDENT.ipynb) · [with solutions](https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB1_Weather_Station_QC_INSTRUCTOR.ipynb) |
 | S2 · NB2 · Novelty detection for seed-lot purity (Dry Bean) | [participant](https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB2_Seed_Lot_Novelty_STUDENT.ipynb) · [with solutions](https://colab.research.google.com/github/AvinashGopa/aimlar-ensemble-anomaly/blob/main/notebooks/S2_NB2_Seed_Lot_Novelty_INSTRUCTOR.ipynb) |
 
+## Graphical abstracts (`docs/assets/ga/`)
+
+Three 16:9 PNGs (4800 × 2700 px, slide- and print-ready) with the Avyagraha logo: a **course roadmap** (`Ensemble_Anomaly_Roadmap.png`: which ensemble or anomaly detector to use, how to validate, how to decide, pitfalls) and one **graphical abstract per session** (`GA_Session1_Ensemble_Learning.png`, `GA_Session2_Anomaly_Detection.png`). They appear on the course home page (#ga) and near the top of each session page. Every number in them is read from `results/*_keys.json` (and the plots from `data/`), never typed by hand. Made by `scripts/graphics/` (HTML/CSS + matplotlib, rendered with Playwright/Chrome).
+
 ## Data (`data/`)
 
 - `dry_bean.csv`: 13,611 grains of 7 dry-bean varieties, with 16 shape features measured from images. Koklu, M. & Ozkan, I. A. (2020), *Computers and Electronics in Agriculture* 174: 105507. UCI Machine Learning Repository, CC BY 4.0. The file has 68 exact duplicate rows, which the notebooks remove.
@@ -45,6 +49,7 @@ $PY scripts/s2_make_data.py
 $PY common/nbbuild.py s1 && $PY common/nbbuild.py s2      # notebooks (executed, numbers checked)
 $PY common/sitebuild.py s1 s2 hub quiz                     # docs/*.html
 $PY common/test_page.py ensemble.html && $PY common/test_page.py anomaly.html
+$PY scripts/graphics/make_all.py                           # graphical abstracts (after the notebooks; warns on overflow)
 ```
 
 ---

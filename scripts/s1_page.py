@@ -420,6 +420,7 @@ DATA_FILES = ["dry_bean.csv", "lasrosas_corn.csv"]
 PACKAGES = ["numpy", "pandas", "scipy", "matplotlib", "scikit-learn", "xgboost", "lightgbm"]
 MICROPIP = []
 SCRIPTS = ["s1_flows.js", "s1_explorer.js"]
+GA = ("GA_Session1_Ensemble_Learning.png", "Graphical abstract of Session 1: why ensembles work, the dry-bean grading leaderboard and reject option, and the Las Rosas N recommendation. Click to open the full-size PNG (4800 × 2700).")   # graphical abstract (scripts/graphics/), shown near the top of the page
 FILES_TABLE = [
     ("dry_bean.csv", "Dry Bean dataset (Koklu &amp; Ozkan 2020; UCI, CC BY 4.0): 13,611 grains × 16 shape features (Area, Perimeter, "
                      "MajorAxisLength, MinorAxisLength, AspectRation, Eccentricity, ConvexArea, EquivDiameter, Extent, Solidity, roundness, "

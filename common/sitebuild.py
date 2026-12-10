@@ -182,6 +182,13 @@ AI/ML, data analytics and decision-support tools for agriculture and research: t
 </div></footer>'''
 
 
+def ga_figure(fname, caption, cls="ga"):
+    """A graphical abstract (docs/assets/ga/, made by scripts/graphics/make_all.py) that links to the full-size PNG."""
+    return (f'<figure class="{cls}"><a href="assets/ga/{fname}" target="_blank" rel="noopener">'
+            f'<img src="assets/ga/{fname}" alt="{html.escape(caption)}" loading="lazy"></a>'
+            f'<figcaption>{html.escape(caption)}</figcaption></figure>')
+
+
 def page_shell(title, desc, side, body, body_attrs="", scripts=""):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -260,6 +267,7 @@ def build_page(name):
 read about it, or press <b>Next ▶</b> / <b>Play</b> to walk through the steps. <b>Part B</b> is the practical: press ▶ on any code cell
 to run it <b>here in your browser</b> (nothing to install; the first start takes up to a minute), edit the code and run it again, or
 open the notebook in Google Colab. Boxes marked 🎓 are notes for the trainer.</div>
+{ga_figure(*page.GA) if getattr(page, "GA", None) else ""}
 {page.glance(keys)}
 <section class="part" id="plan"><div class="part-head"><span class="tag">Plan</span><h1>Session plan and learning outcomes</h1></div>{page.PLAN}</section>
 <section class="part" id="theory"><div class="part-head"><span class="tag">Part A</span><h1>Theory</h1></div>{theory}</section>

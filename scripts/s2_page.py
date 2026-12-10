@@ -378,6 +378,7 @@ DATA_FILES = ["s2_aws_feed.csv", "s2_fault_key.csv", "gkvk_weather_1991_2025.csv
 PACKAGES = ["numpy", "pandas", "scipy", "matplotlib", "scikit-learn"]
 MICROPIP = []
 SCRIPTS = ["s2_flows.js", "s2_explorer.js"]
+GA = ("GA_Session2_Anomaly_Detection.png", "Graphical abstract of Session 2: kinds of anomaly, the GKVK station QC with injected faults, and seed-lot novelty detection. Click to open the full-size PNG (4800 × 2700).")   # graphical abstract (scripts/graphics/), shown near the top of the page
 FILES_TABLE = [
     ("s2_aws_feed.csv", "Notebook 1: the 'station feed', GKVK daily weather 2016-2025 (ERA5) with injected <b>synthetic</b> faults"),
     ("s2_fault_key.csv", "Notebook 1: answer key, one row per injected fault (Date, variable, fault_type, original_value, recorded_value, run_id)"),
